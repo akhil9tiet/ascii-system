@@ -13,12 +13,38 @@ import { getCellMetrics, useGridSize } from "../hooks/useGridSize";
 
 const DARK_PALETTE = {
   bg: "#0b0e0d",
-  rows: ["#3ecf8e", "#00bd58", "#95e6b8", "#e1fcd7", "#ffffff"],
+  rows: [
+    "#3ecf8e",
+    "#00bd58",
+    "#95e6b8",
+    "#e1fcd7",
+    "#ffffff",
+    "#ff4258",
+    "#e11d3e",
+    "#b01230",
+    "#ff8da0",
+    "#ffc66d",
+    "#f59d52",
+    "#ffe4a3",
+  ],
 };
 
 const LIGHT_PALETTE = {
   bg: "#f8f3ef",
-  rows: ["#3ecf8e", "#00a154", "#509673", "#538162", "#001a10"],
+  rows: [
+    "#3ecf8e",
+    "#00a154",
+    "#509673",
+    "#538162",
+    "#001a10",
+    "#d92343",
+    "#b20f30",
+    "#851029",
+    "#eb667b",
+    "#ad641f",
+    "#d7802c",
+    "#916422",
+  ],
 };
 
 const GLITCH_CHARS = [

@@ -4,7 +4,18 @@ export type TechniqueId =
   | "fluidField"
   | "tracks"
   | "marquee"
-  | "signalRipple";
+  | "signalRipple"
+  | "checkSumRepair"
+  | "mosaic"
+  | "barChartWars"
+  | "lineChartWars"
+  | "signalHistograms"
+  | "airportFlipBoards"
+  | "arrowCleaners"
+  | "carWipers"
+  | "starlets"
+  | "firecrackers"
+  | "vintageDashboard";
 
 export type Cell = {
   ch: string | null;

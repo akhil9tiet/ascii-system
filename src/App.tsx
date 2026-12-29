@@ -1,26 +1,16 @@
 import { useEffect, useState } from "react";
 import { GlyphCanvas } from "./components/GlyphCanvas";
 import { SpatialGlyphStage } from "./components/SpatialGlyphStage";
+import { USPopulationMap } from "./components/USPopulationMap";
 import { useInView } from "./hooks/useInView";
-
-type Variant = {
-  id: string;
-  code: string;
-  technique: "wave" | "radar" | "fluidField" | "tracks" | "marquee" | "signalRipple";
-  title: string;
-  description: string;
-  seed: number;
-  cellPx: number;
-  phase?: number;
-  speed?: number;
-};
+import type { Variant } from "./engine/types.ts";
 
 const VARIANTS: Variant[] = [
   {
     id: "wave",
     code: "S01",
     technique: "wave",
-    title: "Harmonic interference",
+    title: "Wave / harmonic interference",
     description: "A radial wave breaks into a stepped block field.",
     seed: 104,
     cellPx: 18,
@@ -70,6 +60,105 @@ const VARIANTS: Variant[] = [
     seed: 701,
     cellPx: 18,
   },
+  {
+    id: "checksum",
+    code: "S07",
+    technique: "checkSumRepair",
+    title: "Checksum repair",
+    description: "A damaged memory cell is found, verified, and repaired in a live sweep.",
+    seed: 826,
+    cellPx: 18,
+  },
+  {
+    id: "mosaic",
+    code: "S08",
+    technique: "mosaic",
+    title: "Mosaic signal",
+    description: "Tiles shift color and density as a scanning field passes through.",
+    seed: 947,
+    cellPx: 18,
+  },
+  {
+    id: "bar-wars",
+    code: "S09",
+    technique: "barChartWars",
+    title: "Bar chart wars",
+    description: "Two live bars compete. The losing series bleeds at each crossing.",
+    seed: 1058,
+    cellPx: 18,
+  },
+  {
+    id: "line-wars",
+    code: "S10",
+    technique: "lineChartWars",
+    title: "Line chart wars",
+    description: "Two moving traces collide and leave red trails on the losing line.",
+    seed: 1169,
+    cellPx: 18,
+  },
+  {
+    id: "histograms",
+    code: "S11",
+    technique: "signalHistograms",
+    title: "Signal histograms",
+    description: "A live spectrum of changing signal energy across the grid.",
+    seed: 1280,
+    cellPx: 18,
+  },
+  {
+    id: "airport-board",
+    code: "S12",
+    technique: "airportFlipBoards",
+    title: "Airport flip board",
+    description: "Flight data clicks through its next status, one glyph at a time.",
+    seed: 1391,
+    cellPx: 18,
+  },
+  {
+    id: "arrow-cleaners",
+    code: "S13",
+    technique: "arrowCleaners",
+    title: "Arrow cleaners",
+    description: "A sweep straightens noisy directional signals into clean routes.",
+    seed: 1502,
+    cellPx: 18,
+  },
+  {
+    id: "car-wipers",
+    code: "S14",
+    technique: "carWipers",
+    title: "Car wipers",
+    description: "A paired sweep clears rain from a glassy terminal window.",
+    seed: 1613,
+    cellPx: 18,
+  },
+  {
+    id: "starlets",
+    code: "S15",
+    technique: "starlets",
+    title: "Starlets",
+    description: "Tiny points of light fade in and out across the dark field.",
+    seed: 1724,
+    cellPx: 18,
+  },
+  {
+    id: "firecrackers",
+    code: "S16",
+    technique: "firecrackers",
+    title: "Firecrackers",
+    description: "Single sparks launch, burst, and scatter through the grid.",
+    seed: 1835,
+    cellPx: 18,
+  },
+  {
+    id: "dashboard",
+    code: "S17",
+    technique: "vintageDashboard",
+    title: "Vintage dashboard",
+    description: "A mechanical gauge tracks signal pressure in phosphor and amber.",
+    seed: 1946,
+    cellPx: 18,
+  },
 ];
 
 function HeroField() {
@@ -105,7 +194,7 @@ function HeroField() {
     <div className="hero-field" ref={ref}>
       <div className="hero-field-head">
         <span>FIELD ARRAY / LIVE OUTPUT</span>
-        <span className="field-live"><i /> 03 / 06 ACTIVE</span>
+        <span className="field-live"><i /> 03 / {String(VARIANTS.length).padStart(2, "0")} ACTIVE</span>
       </div>
       <div className={`hero-preview-grid${wiggling ? " is-wiggling" : ""}`}>
         {visibleVariants.map((variant, index) => (
@@ -133,7 +222,7 @@ function HeroField() {
         ))}
       </div>
       <div className="hero-field-foot">
-        <span>ROTATING SET  /  {String(firstIndex + 1).padStart(2, "0")}—06</span>
+        <span>ROTATING SET  /  {String(firstIndex + 1).padStart(2, "0")}—{String(VARIANTS.length).padStart(2, "0")}</span>
         <span>POINTER INPUT ENABLED</span>
       </div>
     </div>
@@ -161,6 +250,11 @@ function EffectTerminalMenu() {
               <span className="terminal-menu-arrow">↘</span>
             </a>
           ))}
+          <a href="#population-map" className="terminal-menu-item">
+            <span className="terminal-menu-index">18</span>
+            <span className="terminal-menu-name">U.S. population map</span>
+            <span className="terminal-menu-arrow">↘</span>
+          </a>
         </nav>
       </div>
     </div>
@@ -207,7 +301,7 @@ export default function App() {
             <p className="eyebrow"><span>SELECT / 26</span> — PROCEDURAL GLYPH STUDIES</p>
             <h1 id="hero-title">Signals<br /><em>in motion.</em></h1>
             <p className="hero-description">
-              A living terminal of procedural fields. Six small systems turn
+              A living terminal of procedural fields. Seventeen small systems turn
               math into a surface you can touch.
             </p>
             <div className="hero-actions">
@@ -239,11 +333,11 @@ export default function App() {
         <section className="library-section" id="library" aria-labelledby="library-title">
           <div className="section-heading">
             <div>
-              <p className="eyebrow"><span>INDEX / 06</span> — LIVE PROCESSES</p>
+              <p className="eyebrow"><span>INDEX / {String(VARIANTS.length).padStart(2, "0")}</span> — LIVE PROCESSES</p>
               <h2 id="library-title">Field library<span>.</span></h2>
             </div>
             <p className="section-intro">
-              Six render methods. One grid. Move through a field or click to
+              Seventeen render methods. One grid. Move through a field or click to
               send a pulse across it.
             </p>
           </div>
@@ -260,6 +354,8 @@ export default function App() {
           </div>
         </section>
 
+        <USPopulationMap />
+
         <section className="about-section" id="about">
           <div className="about-mark" aria-hidden="true">ϟ</div>
           <div className="about-copy">
@@ -273,7 +369,7 @@ export default function App() {
           <div className="about-specs" aria-label="Engine details">
             <div><span>RENDER</span><strong>CANVAS / GLYPH</strong></div>
             <div><span>INPUT</span><strong>POINTER / CLICK</strong></div>
-            <div><span>PROCESS</span><strong>6 LIVE FIELDS</strong></div>
+            <div><span>PROCESS</span><strong>{VARIANTS.length} LIVE FIELDS</strong></div>
           </div>
         </section>
       </main>

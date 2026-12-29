@@ -11,7 +11,6 @@ import {
 import { GlyphCanvas } from "./GlyphCanvas.tsx";
 import { useInView } from "../hooks/useInView.ts";
 import type { Variant } from "../engine/types.ts";
-// @ts-expect-error CSS imports are resolved by the bundler.
 import "../styles/spatial.css";
 
 gsap.registerPlugin(ScrollTrigger);
